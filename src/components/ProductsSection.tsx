@@ -23,21 +23,21 @@ const products = [
     colors: ["#808080"],
   },
   {
-    image: paloxJaune, titleKey: "Palox — Parois pleines (Jaune)", categoryKey: "stockage" as const,
-    desc: { fr: "Conteneur grand volume à parois pleines. Charge dynamique 500 kg, idéal pour le stockage intensif.", en: "Large volume solid-wall container. 500 kg dynamic load, ideal for intensive storage.", ar: "حاوية كبيرة بجدران صلبة. حمولة ديناميكية 500 كجم، مثالية للتخزين المكثف." },
-    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "38 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
+    image: paloxJaune, titleKey: "Palox — Parois ajourées (Jaune)", categoryKey: "stockage" as const,
+    desc: { fr: "Conteneur grand volume à parois ajourées. Charge dynamique 500 kg, idéal pour le stockage intensif.", en: "Large volume solid-wall container. 500 kg dynamic load, ideal for intensive storage.", ar: "حاوية كبيرة بجدران صلبة. حمولة ديناميكية 500 كجم، مثالية للتخزين المكثف." },
+    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "36 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
     colors: ["#F4D03F"],
   },
   {
     image: paloxAjoure, titleKey: "Palox — Parois ajourées", categoryKey: "agriculture" as const,
     desc: { fr: "Version ventilée pour produits agricoles. Parois ajourées pour une meilleure circulation d'air.", en: "Ventilated version for agricultural products. Perforated walls for better air circulation.", ar: "نسخة مهواة للمنتجات الزراعية. جدران مثقبة لتهوية أفضل." },
-    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "34,5 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
+    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "45 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
     colors: ["#27AE60"],
   },
   {
     image: paloxAjoureRoulettes, titleKey: "Palox — Sur roulettes", categoryKey: "manutention" as const,
     desc: { fr: "Palox ajouré équipé de roulettes pour une manutention facile. Idéal pour les entrepôts.", en: "Perforated palox equipped with wheels for easy handling. Ideal for warehouses.", ar: "بالوكس مثقب مجهز بعجلات لسهولة المناولة. مثالي للمستودعات." },
-    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "34,5 kg" }, { icon: Layers, label: "500 kg" }],
+    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "37 kg" }, { icon: Layers, label: "500 kg" }],
     colors: ["#27AE60"],
   },
   {
