@@ -5,7 +5,7 @@ import { useT, translations } from "@/i18n/useT";
 
 import paloxGris from "@/assets/products/palox-gris.jpg";
 import paloxJaune from "@/assets/products/palox-jaune.jpg";
-import paloxAjoure from "@/assets/products/palox-ajoure.jpg";
+import paloxAjoure from "@/assets/products/6ed5ba17-f3c6-430c-89f4-732d54aa53c0.jpeg";
 import paloxAjoureRoulettes from "@/assets/products/palox-ajoure-roulettes.jpg";
 import caissePlastique from "@/assets/products/caisse-plastique.jpg";
 import caisse4Carreaux from "@/assets/products/caisse-4carreaux.jpg";
