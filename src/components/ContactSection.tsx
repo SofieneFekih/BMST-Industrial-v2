@@ -44,7 +44,6 @@ const ContactSection = () => {
               <Phone className="w-5 h-5 text-primary mt-1 shrink-0" />
               <div>
                 <p className="font-semibold text-foreground">{t(tr.phone)}</p>
-                <p className="text-muted-foreground text-sm">+216 46 998 888</p>
                 <p className="text-muted-foreground text-sm">+216 46 990 990</p>
               </div>
             </div>
