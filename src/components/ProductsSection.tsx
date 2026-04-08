@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Package, Ruler, Weight, Thermometer, Layers } from "lucide-react";
+import { Package, Ruler, Weight, Thermometer, Layers, Maximize, ShieldCheck } from "lucide-react";
 import { useT, translations } from "@/i18n/useT";
+import ProductImageZoom from "@/components/ProductImageZoom";
 
 import paloxGris from "@/assets/products/palox-gris.jpg";
 import paloxJaune from "@/assets/products/palox-jaune.jpg";
@@ -18,14 +19,37 @@ import poubelle770 from "@/assets/products/poubelle-770l-clean.jpg";
 const products = [
   {
     image: paloxGris, titleKey: "Palox — Parois pleines (Gris)", categoryKey: "stockage" as const,
-    desc: { fr: "Conteneur grand volume à parois pleines. Structure renforcée, résistante aux chocs et aux UV.", en: "Large volume container with solid walls. Reinforced structure, resistant to shocks and UV.", ar: "حاوية كبيرة الحجم بجدران صلبة. هيكل معزز مقاوم للصدمات والأشعة فوق البنفسجية." },
-    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "38 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
+    desc: { 
+      fr: "Conteneur grand volume à parois pleines en HDPE Haute Densité avec Protection UV. Fabrication BMST, référence #5 sur facture. Structure renforcée pour usage industriel intensif.", 
+      en: "Large volume solid-wall container made of High Density HDPE with UV Protection. BMST Manufacturing, reference #5. Reinforced structure for heavy industrial use.", 
+      ar: "حاوية كبيرة الحجم بجدران صلبة مصنوعة من البولي إيثيلين عالي الكثافة (HDPE) مع حماية من الأشعة فوق البنفسجية. تصنيع BMST ، المرجع رقم 5. هيكل معزز للاستخدام الصناعي الشاق." 
+    },
+    highlights: [
+      { icon: Package, label: "690 L" }, 
+      { icon: Ruler, label: "Ext: 1200×1000×772 mm" }, 
+      { icon: Maximize, label: "Int: 1130×930×630 mm" },
+      { icon: Weight, label: "Poids: 41 kg" }, 
+      { icon: Layers, label: "Dyn: 500kg / Statique: 5000kg" },
+      { icon: ShieldCheck, label: "Qualité Alimentaire / 6 Pieds Anti-usure" },
+      { icon: Thermometer, label: "-20°C / +50°C" }
+    ],
     colors: ["#808080"],
   },
   {
     image: paloxJaune, titleKey: "Palox — Parois ajourées (Jaune)", categoryKey: "stockage" as const,
-    desc: { fr: "Conteneur grand volume à parois ajourées. Charge dynamique 500 kg, idéal pour le stockage intensif.", en: "Large volume solid-wall container. 500 kg dynamic load, ideal for intensive storage.", ar: "حاوية كبيرة بجدران صلبة. حمولة ديناميكية 500 كجم، مثالية للتخزين المكثف." },
-    highlights: [{ icon: Package, label: "690 L" }, { icon: Ruler, label: "1200 × 1000 × 772 mm" }, { icon: Weight, label: "36 kg" }, { icon: Layers, label: "5000 kg" }, { icon: Thermometer, label: "-20°C / +50°C" }],
+    desc: { 
+      fr: "Solution optimisée pour le transport de fruits. Version ventilée en HDPE avec UV Additive. Facile à nettoyer et recyclable. Compatible avec robinet en option.", 
+      en: "Optimized solution for fruit transport. Ventilated version in HDPE with UV Additive. Easy to clean and recyclable. Tap compatible (optional).", 
+      ar: "حل مثالي لنقل الفاكهة. نسخة مهواة من HDPE مع مضافات الأشعة فوق البنفسجية. سهلة التنظيف وقابلة لإعادة التدوير. متوافق مع صنبور اختياري." 
+    },
+    highlights: [
+      { icon: Package, label: "690 L" }, 
+      { icon: Ruler, label: "Ext: 1200×1000×772 mm" }, 
+      { icon: Maximize, label: "Int: 1130×930×630 mm" },
+      { icon: Weight, label: "Poids: 34.5 kg" }, 
+      { icon: Thermometer, label: "-20°C / +50°C" },
+      { icon: ShieldCheck, label: "Hot Alimentaire / Recyclable" }
+    ],
     colors: ["#F4D03F"],
   },
   {
@@ -78,8 +102,19 @@ const products = [
   },
   {
     image: poubelle770, titleKey: "Poubelle 770 L", categoryKey: "collectivites" as const,
-    desc: { fr: "Poubelle HDPE haute résistance par injection plastique. Compatible lève-conteneurs normalisés EN 840.", en: "High-resistance HDPE bin by plastic injection. Compatible with EN 840 standardized container lifters.", ar: "حاوية HDPE عالية المقاومة بالحقن البلاستيكي. متوافقة مع رافعات الحاويات المعيارية EN 840." },
-    highlights: [{ icon: Package, label: "770 L" }, { icon: Ruler, label: "1330 × 1366 × 814 mm" }, { icon: Weight, label: "35 kg" }, { icon: Layers, label: "EN 840" }],
+    desc: { 
+      fr: "Bac roulant HDPE haute résistance. Structure nervurée anti-déformation, fond et zones de levage renforcés. Conçue pour municipalités et zones industrielles.", 
+      en: "High-resistance HDPE rolling bin. Anti-deformation ribbed structure, reinforced bottom and lifting zones. Designed for municipalities and industrial areas.", 
+      ar: "حاوية نفايات HDPE عالية المقاومة. هيكل مضلع مضاد للتشوه ، قاع معزز ومناطق رفع. مصممة للبلديات والمناطق الصناعية." 
+    },
+    highlights: [
+      { icon: Package, label: "770 L" }, 
+      { icon: Ruler, label: "Totale: 1330×1366×814 mm" }, 
+      { icon: Maximize, label: "Cuve: 1130×1366×814 mm" },
+      { icon: Weight, label: "35 kg (Structure renforcée)" }, 
+      { icon: Layers, label: "EN 840 / 4 Roues ø200mm" },
+      { icon: ShieldCheck, label: "2 Roues avec frein / Option Logo" }
+    ],
     colors: ["#27AE60"],
   },
 ];
@@ -111,40 +146,49 @@ const ProductsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05, duration: 0.4 }}
-              className="group bg-card rounded-2xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+              className="group"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                <img src={p.image} alt={p.titleKey} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                <span className="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-primary text-primary-foreground px-3 py-1 rounded-full">
-                  {t(tr.categories[p.categoryKey])}
-                </span>
-              </div>
-
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-display text-lg font-bold text-foreground mb-1.5">{p.titleKey}</h3>
-                <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{t(p.desc)}</p>
-
-                <div className="grid grid-cols-2 gap-1.5 mb-3">
-                  {p.highlights.map((h) => (
-                    <div key={h.label} className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/60 rounded-lg px-2.5 py-1.5">
-                      <h.icon className="w-3 h-3 text-primary shrink-0" />
-                      <span>{h.label}</span>
-                    </div>
-                  ))}
+              <ProductImageZoom 
+                src={p.image} 
+                alt={p.titleKey} 
+                title={p.titleKey}
+                description={t(p.desc)}
+                highlights={p.highlights}
+                className="bg-card rounded-2xl border border-border overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <img src={p.image} alt={p.titleKey} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                  <span className="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider bg-primary text-primary-foreground px-3 py-1 rounded-full z-10">
+                    {t(tr.categories[p.categoryKey])}
+                  </span>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {p.colors.map((c) => (
-                    <span key={c} className="w-5 h-5 rounded-full border border-border shadow-sm" style={{ backgroundColor: c }} title={c} />
-                  ))}
-                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-display text-lg font-bold text-foreground mb-1.5">{p.titleKey}</h3>
+                  <p className="text-xs text-muted-foreground mb-3 leading-relaxed">{t(p.desc)}</p>
 
-                <div className="mt-auto">
-                  <Button asChild size="sm" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-xs">
-                    <a href="#contact">{t(tr.cta)}</a>
-                  </Button>
+                  <div className="grid grid-cols-2 gap-1.5 mb-3">
+                    {p.highlights.map((h) => (
+                      <div key={h.label} className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/60 rounded-lg px-2.5 py-1.5">
+                        <h.icon className="w-3 h-3 text-primary shrink-0" />
+                        <span>{h.label}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {p.colors.map((c) => (
+                      <span key={c} className="w-5 h-5 rounded-full border border-border shadow-sm" style={{ backgroundColor: c }} title={c} />
+                    ))}
+                  </div>
+
+                  <div className="mt-auto">
+                    <Button asChild size="sm" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold text-xs transition-all">
+                      <a href="#contact">{t(tr.cta)}</a>
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              </ProductImageZoom>
             </motion.div>
           ))}
         </div>
