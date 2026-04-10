@@ -168,23 +168,36 @@ html {
 
 .product-lightbox-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 24px;
+  right: 24px;
   z-index: 10001;
   color: #fff;
-  background: rgba(255,255,255,0.12);
-  border: none;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: 50%;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s;
 }
 .product-lightbox-close:hover {
-  background: rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.8);
+  transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+  .product-lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: rgba(0,0,0,0.8);
+    border: none;
+  }
 }
 
 .product-lightbox-content {
