@@ -19,16 +19,16 @@ import poubelle770 from "@/assets/products/poubelle-770l-clean.jpg";
 const products = [
   {
     image: paloxGris, titleKey: "Palox — Parois pleines (Gris)", categoryKey: "stockage" as const,
-    desc: { 
-      fr: "Conteneur grand volume à parois pleines en HDPE Haute Densité avec Protection UV. Fabrication BMST, référence #5 sur facture. Structure renforcée pour usage industriel intensif.", 
-      en: "Large volume solid-wall container made of High Density HDPE with UV Protection. BMST Manufacturing, reference #5. Reinforced structure for heavy industrial use.", 
-      ar: "حاوية كبيرة الحجم بجدران صلبة مصنوعة من البولي إيثيلين عالي الكثافة (HDPE) مع حماية من الأشعة فوق البنفسجية. تصنيع BMST ، المرجع رقم 5. هيكل معزز للاستخدام الصناعي الشاق." 
+    desc: {
+      fr: "Conteneur grand volume à parois pleines en HDPE Haute Densité avec Protection UV. Fabrication BMST, référence #5 sur facture. Structure renforcée pour usage industriel intensif.",
+      en: "Large volume solid-wall container made of High Density HDPE with UV Protection. BMST Manufacturing, reference #5. Reinforced structure for heavy industrial use.",
+      ar: "حاوية كبيرة الحجم بجدران صلبة مصنوعة من البولي إيثيلين عالي الكثافة (HDPE) مع حماية من الأشعة فوق البنفسجية. تصنيع BMST ، المرجع رقم 5. هيكل معزز للاستخدام الصناعي الشاق."
     },
     highlights: [
-      { icon: Package, label: "690 L" }, 
-      { icon: Ruler, label: "Ext: 1200×1000×772 mm" }, 
+      { icon: Package, label: "690 L" },
+      { icon: Ruler, label: "Ext: 1200×1000×772 mm" },
       { icon: Maximize, label: "Int: 1130×930×630 mm" },
-      { icon: Weight, label: "Poids: 41 kg" }, 
+      { icon: Weight, label: "Poids: 41 kg" },
       { icon: Layers, label: "Dyn: 500kg / Statique: 5000kg" },
       { icon: ShieldCheck, label: "Qualité Alimentaire / 6 Pieds Anti-usure" },
       { icon: Thermometer, label: "-20°C / +50°C" }
@@ -37,16 +37,16 @@ const products = [
   },
   {
     image: paloxJaune, titleKey: "Palox — Parois ajourées (Jaune)", categoryKey: "stockage" as const,
-    desc: { 
-      fr: "Solution optimisée pour le transport de fruits. Version ventilée en HDPE avec UV Additive. Facile à nettoyer et recyclable. Compatible avec robinet en option.", 
-      en: "Optimized solution for fruit transport. Ventilated version in HDPE with UV Additive. Easy to clean and recyclable. Tap compatible (optional).", 
-      ar: "حل مثالي لنقل الفاكهة. نسخة مهواة من HDPE مع مضافات الأشعة فوق البنفسجية. سهلة التنظيف وقابلة لإعادة التدوير. متوافق مع صنبور اختياري." 
+    desc: {
+      fr: "Solution optimisée pour le transport de fruits. Version ventilée en HDPE avec UV Additive. Facile à nettoyer et recyclable. Compatible avec robinet en option.",
+      en: "Optimized solution for fruit transport. Ventilated version in HDPE with UV Additive. Easy to clean and recyclable. Tap compatible (optional).",
+      ar: "حل مثالي لنقل الفاكهة. نسخة مهواة من HDPE مع مضافات الأشعة فوق البنفسجية. سهلة التنظيف وقابلة لإعادة التدوير. متوافق مع صنبور اختياري."
     },
     highlights: [
-      { icon: Package, label: "690 L" }, 
-      { icon: Ruler, label: "Ext: 1200×1000×772 mm" }, 
+      { icon: Package, label: "690 L" },
+      { icon: Ruler, label: "Ext: 1200×1000×772 mm" },
       { icon: Maximize, label: "Int: 1130×930×630 mm" },
-      { icon: Weight, label: "Poids: 34.5 kg" }, 
+      { icon: Weight, label: "Poids: 37 kg" },
       { icon: Thermometer, label: "-20°C / +50°C" },
       { icon: ShieldCheck, label: "Hot Alimentaire / Recyclable" }
     ],
@@ -102,16 +102,16 @@ const products = [
   },
   {
     image: poubelle770, titleKey: "Poubelle 770 L", categoryKey: "collectivites" as const,
-    desc: { 
-      fr: "Bac roulant HDPE haute résistance. Structure nervurée anti-déformation, fond et zones de levage renforcés. Conçue pour municipalités et zones industrielles.", 
-      en: "High-resistance HDPE rolling bin. Anti-deformation ribbed structure, reinforced bottom and lifting zones. Designed for municipalities and industrial areas.", 
-      ar: "حاوية نفايات HDPE عالية المقاومة. هيكل مضلع مضاد للتشوه ، قاع معزز ومناطق رفع. مصممة للبلديات والمناطق الصناعية." 
+    desc: {
+      fr: "Bac roulant HDPE haute résistance. Structure nervurée anti-déformation, fond et zones de levage renforcés. Conçue pour municipalités et zones industrielles.",
+      en: "High-resistance HDPE rolling bin. Anti-deformation ribbed structure, reinforced bottom and lifting zones. Designed for municipalities and industrial areas.",
+      ar: "حاوية نفايات HDPE عالية المقاومة. هيكل مضلع مضاد للتشوه ، قاع معزز ومناطق رفع. مصممة للبلديات والمناطق الصناعية."
     },
     highlights: [
-      { icon: Package, label: "770 L" }, 
-      { icon: Ruler, label: "Totale: 1330×1366×814 mm" }, 
+      { icon: Package, label: "770 L" },
+      { icon: Ruler, label: "Totale: 1330×1366×814 mm" },
       { icon: Maximize, label: "Cuve: 1130×1366×814 mm" },
-      { icon: Weight, label: "35 kg (Structure renforcée)" }, 
+      { icon: Weight, label: "35 kg (Structure renforcée)" },
       { icon: Layers, label: "EN 840 / 4 Roues ø200mm" },
       { icon: ShieldCheck, label: "2 Roues avec frein / Option Logo" }
     ],
@@ -148,9 +148,9 @@ const ProductsSection = () => {
               transition={{ delay: i * 0.05, duration: 0.4 }}
               className="group"
             >
-              <ProductImageZoom 
-                src={p.image} 
-                alt={p.titleKey} 
+              <ProductImageZoom
+                src={p.image}
+                alt={p.titleKey}
                 title={p.titleKey}
                 description={t(p.desc)}
                 highlights={p.highlights}
