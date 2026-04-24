@@ -4,19 +4,34 @@ import { MapPin, Phone, Mail, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useT, translations } from "@/i18n/useT";
+import { products } from "./ProductsSection";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const { t } = useT();
   const tr = translations.contact;
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ 
+    name: "", 
+    company: "",
+    phone: "", 
+    email: "", 
+    product: "",
+    message: "" 
+  });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast({ title: t(tr.form.success), description: t(tr.form.successDesc) });
-    setForm({ name: "", phone: "", email: "", message: "" });
+    setForm({ name: "", company: "", phone: "", email: "", product: "", message: "" });
   };
 
   return (
@@ -31,7 +46,7 @@ const ContactSection = () => {
           </motion.h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="space-y-6">
             <div className="flex items-start gap-4">
               <MapPin className="w-5 h-5 text-primary mt-1 shrink-0" />
@@ -75,24 +90,51 @@ const ContactSection = () => {
             </div>
           </motion.div>
 
-          <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="bg-card rounded-xl border border-border p-8 space-y-5">
-            <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.name)}</label>
-              <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t(tr.form.namePlaceholder)} required />
+          <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="bg-card rounded-xl border border-border p-6 md:p-8 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.name)}</label>
+                <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t(tr.form.namePlaceholder)} required />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.company)}</label>
+                <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder={t(tr.form.companyPlaceholder)} />
+              </div>
             </div>
-            <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.phone)}</label>
-              <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+216 XX XXX XXX" type="tel" />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.phone)}</label>
+                <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+216 XX XXX XXX" type="tel" required />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.email)}</label>
+                <Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="votre@email.com" type="email" required />
+              </div>
             </div>
+
             <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.email)}</label>
-              <Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="votre@email.com" type="email" required />
+              <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.product)}</label>
+              <Select value={form.product} onValueChange={(val) => setForm({ ...form, product: val })}>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder={t(tr.form.productPlaceholder)} />
+                </SelectTrigger>
+                <SelectContent>
+                  {products.map((p) => (
+                    <SelectItem key={p.titleKey} value={p.titleKey}>
+                      {p.titleKey}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
+
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.message)}</label>
               <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t(tr.form.messagePlaceholder)} rows={4} required />
             </div>
-            <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold">
+
+            <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold h-11">
               {t(tr.form.submit)}
             </Button>
           </motion.form>

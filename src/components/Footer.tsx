@@ -50,10 +50,9 @@ const Footer = () => {
                 <span>commercial@bmst.tn</span>
               </div>
             </div>
-            <div className="flex gap-3 mt-5">
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><Facebook className="w-4 h-4" /></a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Instagram"><Instagram className="w-4 h-4" /></a>
-              <a href="#" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="LinkedIn"><Linkedin className="w-4 h-4" /></a>
+            <div className="flex items-center gap-3 mt-5">
+              <a href="https://www.facebook.com/bmst.tn/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><Facebook className="w-4 h-4" /></a>
+              <a href="https://www.instagram.com/bmst.tn/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent transition-colors" aria-label="Instagram"><Instagram className="w-4 h-4" /></a>
             </div>
           </div>
         </div>

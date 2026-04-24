@@ -16,7 +16,7 @@ import mini1kg from "@/assets/products/mini-1kg.jpg";
 import mini5kg from "@/assets/products/mini-5kg.jpg";
 import poubelle770 from "@/assets/products/poubelle-770l-clean.jpg";
 
-const products = [
+export const products = [
   {
     image: paloxGris, titleKey: "Palox — Parois pleines (Gris)", categoryKey: "stockage" as const,
     desc: {

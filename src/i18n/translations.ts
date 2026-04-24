@@ -104,8 +104,12 @@ export const translations = {
     form: {
       name: { fr: "Nom complet", en: "Full name", ar: "الاسم الكامل" },
       namePlaceholder: { fr: "Votre nom", en: "Your name", ar: "اسمك" },
+      company: { fr: "Nom de l'entreprise", en: "Company name", ar: "اسم الشركة" },
+      companyPlaceholder: { fr: "Ex: SARL Plastique", en: "e.g. Plastic Ltd", ar: "مثال: شركة البلاستيك" },
       phone: { fr: "Téléphone", en: "Phone", ar: "الهاتف" },
       email: { fr: "Email", en: "Email", ar: "البريد الإلكتروني" },
+      product: { fr: "Produit d'intérêt", en: "Product of interest", ar: "المنتج المطلوب" },
+      productPlaceholder: { fr: "Sélectionnez un produit", en: "Select a product", ar: "اختر منتجاً" },
       message: { fr: "Message", en: "Message", ar: "الرسالة" },
       messagePlaceholder: { fr: "Décrivez votre besoin...", en: "Describe your needs...", ar: "صف احتياجاتك..." },
       submit: { fr: "Envoyer le message", en: "Send message", ar: "إرسال الرسالة" },
