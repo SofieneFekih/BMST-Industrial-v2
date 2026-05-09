@@ -12,13 +12,14 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useProducts } from "@/hooks/use-products";
 import { useT, translations } from "@/i18n/useT";
-import { products } from "./ProductsSection";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const { t } = useT();
   const tr = translations.contact;
+  const { visibleProducts } = useProducts();
   const [form, setForm] = useState({ 
     name: "", 
     company: "",
@@ -120,9 +121,9 @@ const ContactSection = () => {
                   <SelectValue placeholder={t(tr.form.productPlaceholder)} />
                 </SelectTrigger>
                 <SelectContent>
-                  {products.map((p) => (
-                    <SelectItem key={p.titleKey} value={p.titleKey}>
-                      {p.titleKey}
+                  {visibleProducts.map((product) => (
+                    <SelectItem key={product.id} value={product.title}>
+                      {product.title}
                     </SelectItem>
                   ))}
                 </SelectContent>

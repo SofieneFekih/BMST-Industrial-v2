@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, type ComponentType, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 
 /* ────────── types ────────── */
 interface Spec {
-  icon: any;
+  icon: ComponentType<{ className?: string }>;
   label: string;
 }
 

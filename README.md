@@ -29,5 +29,30 @@ Ce projet est une application web moderne développée avec **React**, **Vite** 
 
 Le projet est configuré pour être déployé sur **Vercel**. Toute mise à jour sur la branche principale déclenchera un nouveau build.
 
+## Panneau proprietaire production
+
+Le catalogue peut etre gere depuis `/admin` avec Supabase Auth, Postgres et Storage.
+
+### Configuration
+
+1. Creer un projet Supabase.
+2. Executer `supabase/schema.sql` dans le SQL editor Supabase.
+3. Creer l'utilisateur proprietaire dans Supabase Authentication.
+4. Ajouter cet utilisateur a la table `admin_users` :
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('USER_ID_FROM_AUTH_USERS');
+   ```
+5. Ajouter ces variables dans Vercel :
+   ```bash
+   VITE_SUPABASE_URL=...
+   VITE_SUPABASE_ANON_KEY=...
+   ```
+6. Redeployer le site.
+
+Le site public lit les produits visibles depuis Supabase. Le panneau `/admin` exige une connexion email/mot de passe Supabase et sauvegarde les produits en base. Les images chargees depuis le panneau sont envoyees dans le bucket public `product-images`.
+
+Le mode `localStorage` reste uniquement un fallback local si Supabase n'est pas configure.
+
 ---
 Créé par **Spovio**
