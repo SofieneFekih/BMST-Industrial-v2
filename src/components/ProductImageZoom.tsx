@@ -48,10 +48,10 @@ const ProductImageZoom = ({ src, alt, title, description, highlights, children, 
     <>
       {/* ─── Main Card (Only Hover Shadow/Scale, no internal zoom) ─── */}
       <div
-        className={`product-card-root cursor-pointer relative transition-all duration-300 ${className}`}
+        className={`product-card-root relative flex h-full w-full flex-col cursor-pointer transition-all duration-300 ${className}`}
         onClick={handleTap}
       >
-        <div className="w-full h-full">
+        <div className="flex min-h-0 w-full flex-1 flex-col">
           {children}
         </div>
       </div>

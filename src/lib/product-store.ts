@@ -345,8 +345,11 @@ const productFromRow = (row: ProductRow): Product => ({
   visible: row.visible,
 });
 
+const isUuid = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+
 const rowFromProduct = (product: Product, sortOrder = 0) => ({
-  id: product.id,
+  // Seed and older local products used slug ids; Postgres requires UUIDs.
+  id: isUuid(product.id) ? product.id : createProductId(),
   title: product.title,
   category_key: product.categoryKey,
   description_fr: product.desc.fr,
@@ -377,19 +380,25 @@ export const fetchRemoteProducts = async (): Promise<Product[]> => {
   return (data as ProductRow[]).map(productFromRow);
 };
 
-export const saveRemoteProducts = async (products: Product[]) => {
+export const saveRemoteProducts = async (products: Product[]): Promise<Product[]> => {
   if (!isSupabaseConfigured || !supabase) {
     writeProducts(products);
-    return;
+    return products;
   }
 
-  const { error } = await supabase
-    .from("products")
-    .upsert(products.map((product, index) => rowFromProduct(normalizeProduct(product), index)));
+  const rows = products.map((product, index) => rowFromProduct(normalizeProduct(product), index));
 
-  if (error) {
-    throw error;
+  if (rows.length) {
+    const { error } = await supabase.from("products").upsert(rows);
+    if (error) throw error;
+    const ids = rows.map((row) => row.id);
+    const { error: deleteError } = await supabase.from("products").delete().not("id", "in", `(${ids.join(",")})`);
+    if (deleteError) throw deleteError;
+  } else {
+    const { error } = await supabase.from("products").delete().gte("created_at", "1970-01-01T00:00:00Z");
+    if (error) throw error;
   }
+  return rows.map((row, index) => ({ ...products[index], id: row.id }));
 };
 
 export const saveRemoteProduct = async (product: Product, sortOrder = 0) => {

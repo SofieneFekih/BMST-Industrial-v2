@@ -16,11 +16,12 @@ import {
 import { isSupabaseConfigured } from "@/lib/supabase";
 
 export const useProducts = () => {
-  const [products, setProductsState] = useState<Product[]>(() => readProducts());
+  const [products, setProductsState] = useState<Product[]>(() => isSupabaseConfigured ? [] : readProducts());
   const [isLoading, setIsLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     const refresh = () => setProductsState(readProducts());
 
     window.addEventListener("storage", refresh);
@@ -45,13 +46,13 @@ export const useProducts = () => {
         setIsLoading(true);
         const remoteProducts = await fetchRemoteProducts();
         if (mounted) {
-          setProductsState(remoteProducts.length ? remoteProducts : defaultProducts);
+          setProductsState(remoteProducts);
           setError(null);
         }
       } catch (loadError) {
         if (mounted) {
           setError(loadError instanceof Error ? loadError.message : "Unable to load products");
-          setProductsState(readProducts());
+          setProductsState([]);
         }
       } finally {
         if (mounted) {
@@ -67,12 +68,14 @@ export const useProducts = () => {
     };
   }, []);
 
-  const setProducts = useCallback((nextProducts: Product[]) => {
-    setProductsState(nextProducts);
-    writeProducts(nextProducts);
-    saveRemoteProducts(nextProducts).catch((saveError) => {
-      setError(saveError instanceof Error ? saveError.message : "Unable to save products");
-    });
+  const setProducts = useCallback(async (nextProducts: Product[]) => {
+    let savedProducts = nextProducts;
+    if (isSupabaseConfigured) {
+      savedProducts = await saveRemoteProducts(nextProducts);
+    } else {
+      writeProducts(nextProducts);
+    }
+    setProductsState(savedProducts);
   }, []);
 
   const upsertProduct = useCallback(
@@ -87,9 +90,9 @@ export const useProducts = () => {
         ? products.map((item) => (item.id === product.id ? product : item))
         : [product, ...products];
 
-      setProductsState(nextProducts);
-      writeProducts(nextProducts);
       await saveRemoteProduct(product, nextProducts.findIndex((item) => item.id === product.id));
+      if (!isSupabaseConfigured) writeProducts(nextProducts);
+      setProductsState(nextProducts);
 
       return product;
     },
@@ -99,9 +102,9 @@ export const useProducts = () => {
   const removeProduct = useCallback(
     async (productId: string) => {
       const nextProducts = products.filter((product) => product.id !== productId);
-      setProductsState(nextProducts);
-      writeProducts(nextProducts);
       await deleteRemoteProduct(productId);
+      if (!isSupabaseConfigured) writeProducts(nextProducts);
+      setProductsState(nextProducts);
     },
     [products],
   );
@@ -113,20 +116,23 @@ export const useProducts = () => {
       );
       const updatedProduct = nextProducts.find((product) => product.id === productId);
 
-      setProductsState(nextProducts);
-      writeProducts(nextProducts);
-
       if (updatedProduct) {
         await saveRemoteProduct(updatedProduct, nextProducts.findIndex((product) => product.id === productId));
       }
+      if (!isSupabaseConfigured) writeProducts(nextProducts);
+      setProductsState(nextProducts);
     },
     [products],
   );
 
   const restoreDefaults = useCallback(async () => {
-    resetProducts();
-    setProductsState(defaultProducts);
-    await saveRemoteProducts(defaultProducts);
+    let restoredProducts = defaultProducts;
+    if (isSupabaseConfigured) {
+      restoredProducts = await saveRemoteProducts(defaultProducts.map((product) => ({ ...product, id: createProductId() })));
+    } else {
+      resetProducts();
+    }
+    setProductsState(restoredProducts);
   }, []);
 
   const visibleProducts = useMemo(() => products.filter((product) => product.visible), [products]);

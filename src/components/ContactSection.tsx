@@ -14,25 +14,58 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useProducts } from "@/hooks/use-products";
 import { useT, translations } from "@/i18n/useT";
+import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const ContactSection = () => {
   const { toast } = useToast();
   const { t } = useT();
   const tr = translations.contact;
   const { visibleProducts } = useProducts();
+  const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({ 
     name: "", 
     company: "",
     phone: "", 
     email: "", 
     product: "",
-    message: "" 
+    message: "",
+    website: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Quietly accept the submission from automated form fillers without storing it.
+    if (form.website) {
+      setForm({ name: "", company: "", phone: "", email: "", product: "", message: "", website: "" });
+      return;
+    }
+    if (!isSupabaseConfigured || !supabase) {
+      toast({ title: "Configuration requise", description: "Le formulaire est indisponible. Contactez-nous par téléphone ou email.", variant: "destructive" });
+      return;
+    }
+    setSubmitting(true);
+    let requestError: Error | null = null;
+    try {
+      const { error } = await supabase.from("quote_requests").insert({
+        name: form.name.trim(),
+        company: form.company.trim() || null,
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        product: form.product || null,
+        message: form.message.trim(),
+      });
+      requestError = error;
+    } catch (error) {
+      requestError = error instanceof Error ? error : new Error("Request failed");
+    } finally {
+      setSubmitting(false);
+    }
+    if (requestError) {
+      toast({ title: "Envoi impossible", description: "Votre demande n'a pas pu être enregistrée. Réessayez ou contactez-nous directement.", variant: "destructive" });
+      return;
+    }
     toast({ title: t(tr.form.success), description: t(tr.form.successDesc) });
-    setForm({ name: "", company: "", phone: "", email: "", product: "", message: "" });
+    setForm({ name: "", company: "", phone: "", email: "", product: "", message: "", website: "" });
   };
 
   return (
@@ -92,25 +125,29 @@ const ContactSection = () => {
           </motion.div>
 
           <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="bg-card rounded-xl border border-border p-6 md:p-8 space-y-5">
+            <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <Input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.name)}</label>
-                <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t(tr.form.namePlaceholder)} required />
+                <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t(tr.form.namePlaceholder)} maxLength={160} autoComplete="name" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.company)}</label>
-                <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder={t(tr.form.companyPlaceholder)} />
+                <Input value={form.company} onChange={(e) => setForm({ ...form, company: e.target.value })} placeholder={t(tr.form.companyPlaceholder)} maxLength={200} autoComplete="organization" />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.phone)}</label>
-                <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+216 XX XXX XXX" type="tel" required />
+                <Input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="+216 XX XXX XXX" type="tel" maxLength={40} autoComplete="tel" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.email)}</label>
-                <Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="votre@email.com" type="email" required />
+                <Input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="votre@email.com" type="email" maxLength={254} autoComplete="email" required />
               </div>
             </div>
 
@@ -132,11 +169,11 @@ const ContactSection = () => {
 
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">{t(tr.form.message)}</label>
-              <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t(tr.form.messagePlaceholder)} rows={4} required />
+              <Textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t(tr.form.messagePlaceholder)} rows={4} maxLength={5000} required />
             </div>
 
-            <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold h-11">
-              {t(tr.form.submit)}
+            <Button type="submit" disabled={submitting} className="w-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold h-11">
+              {submitting ? "Envoi..." : t(tr.form.submit)}
             </Button>
           </motion.form>
         </div>
